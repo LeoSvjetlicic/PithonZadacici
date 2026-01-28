@@ -1,0 +1,43 @@
+Ne znam kako tocno izgleda csv pa dolje mozes vidjeti za "oba" slucaja primjer, ako postoji jos koji koji si primijetio javi.
+
+Nakon oba ucitavanja dobijes 1d polje elemenata
+
+U slucaju da zelis ucitati odmah matricu (2d polje) koristi ovo, ali imaj na umu da onda onaj prvi element ne smije postojati (koji oznacava dimenziju kvadratne matrice)
+P = [[int(x) for x in row if x.strip()] for row in reader]
+
+
+Primjer matrica kao matrica - zad1Matrica.csv
+U biti cita svaki element u redu i razdvaja ih DELIMITER vrijednoscu, u ovom slucaju ',' dok ne dode do NEWLINE vrijednosi, u ovom slucaju "\n".
+Zatim ide u sljedeci red i tako do kraja.
+Zadnja linija sluzi zapravo da se iz svakog row odabere svaki x UKOLIKO je x.strip() istina, odnosno ako nije prazna vrijednost
+
+with open('zad1/zad1Matrica.csv', newline='\n') as csvfile:
+    reader = csv.reader(csvfile, delimiter=',')
+    P = [int(x) for row in reader for x in row if x.strip()] 
+
+
+
+Primjer matrica kao 1d polje - zad1.csv
+Isto kao gore samo sto ne odlazis u novi red
+
+with open('zad1/zad1.csv') as csvfile:
+    reader = csv.reader(csvfile, delimiter=',')
+    P = [int(x) for row in reader for x in row if x.strip()] 
+
+
+
+Za pretvaranje matrice iz 1d polja u 2d polja koristis ovaj kod
+
+counter = 0
+tempMatrixRow = []
+finalMatrix = []
+for element in P:
+    tempMatrixRow.append(element)
+    counter+=1
+    if counter == n:
+       finalMatrix.append(tempMatrixRow) 
+       tempMatrixRow = []
+       counter = 0
+
+Gdje P predstavlja ocitano 1d polje. i zapravo imas tempMatrixRow u koju dodajes elemente dok counter ne postane jednak kao dimenzija kvadratne matrice (n). 
+Onda se taj red doda u matricu i tako dok ne dodes do kraja
